@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지금과일 - 신선한 과일 주문 자동화시스템</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <!-- 상단 유틸리티 바 -->
+    <div class="header-top">
+      <div class="header-top__inner">
+        <a href="#" class="header-top__link">로그인</a>
+        <span class="header-top__sep">|</span>
+        <a href="#" class="header-top__link">회원가입</a>
+        <span class="header-top__sep">|</span>
+        <a href="#" class="header-top__link">관리자</a>
+      </div>
+    </div>
+
+    <!-- 메인 네비게이션 바 -->
+    <div class="header-nav">
+      <div class="header-nav__inner">
+        <!-- 로고 -->
+        <a href="#" class="header-logo">
+          <svg class="header-logo__icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.67 9.33 C6.67 9.33 4 16 16 22.67 C28 16 25.33 9.33 25.33 9.33" stroke="#EF7408" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 22.67 L16 9.33" stroke="#EF7408" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="16" cy="9.33" rx="6" ry="3.5" stroke="#EF7408" stroke-width="2.5"/>
+          </svg>
+          <span class="header-logo__text">지금과일</span>
+        </a>
+
+        <!-- 네비게이션 메뉴 -->
+        <nav class="header-menu">
+          <a href="#" class="header-menu__item header-menu__item--active">홈</a>
+          <a href="#" class="header-menu__item">주문</a>
+          <a href="#" class="header-menu__item">주문내역</a>
+          <a href="#" class="header-menu__item">결제관리</a>
+          <a href="#" class="header-menu__item">공지사항</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== NOTICE ROLLING BANNER ===================== -->
+  <div class="notice-bar">
+    <div class="notice-bar__inner">
+      <!-- 벨 아이콘 -->
+      <div class="notice-bar__icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2.5C10 2.5 5.5 4.5 5.5 10.5V14.5H14.5V10.5C14.5 4.5 10 2.5 10 2.5Z" stroke="#EF7408" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8.5 14.5C8.5 15.33 9.17 16 10 16C10.83 16 11.5 15.33 11.5 14.5" stroke="#EF7408" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="2.5" x2="10" y2="1" stroke="#EF7408" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 롤링 텍스트 -->
+      <div class="notice-bar__rolling-wrap">
+        <ul class="notice-bar__list" id="noticeList">
+          <li class="notice-bar__item">설 연휴 배송 안내 - 2월 9일~11일 배송 지연 예상</li>
+          <li class="notice-bar__item">신규 상품 입고 안내 - 고당도 샤인머스캣, 유기농 딸기 입고</li>
+          <li class="notice-bar__item">시스템 점검 안내 - 4월 15일 새벽 2시~4시</li>
+          <li class="notice-bar__item">배송비 정책 변경 - 5만원 이상 무료배송</li>
+          <li class="notice-bar__item">개인정보 처리방침 변경 안내</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-content">
+    <div class="main-content__inner">
+
+      <!-- 상단: 로그인(왼쪽) + 회원가입(오른쪽) 섹션 -->
+      <section class="auth-section">
+        <!-- 로그인 카드 -->
+        <div class="auth-card">
+          <h2 class="auth-card__title">로그인</h2>
+          <div class="auth-card__fields">
+            <div class="input-wrap">
+              <input type="text" class="input-field" placeholder="아이디" autocomplete="username" />
+            </div>
+            <div class="input-wrap">
+              <input type="password" class="input-field" placeholder="비밀번호" autocomplete="current-password" />
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox-input" id="saveId" />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">아이디 저장</span>
+            </label>
+          </div>
+          <button class="btn-primary btn--full" type="button">로그인</button>
+          <div class="auth-links">
+            <a href="#" class="auth-link">아이디찾기</a>
+            <span class="auth-link-sep">|</span>
+            <a href="#" class="auth-link">비밀번호찾기</a>
+            <span class="auth-link-sep">|</span>
+            <a href="#" class="auth-link">회원가입</a>
+          </div>
+        </div>
+
+        <!-- 회원가입 카드 -->
+        <div class="auth-card auth-card--register">
+          <h2 class="auth-card__title">신규 회원가입</h2>
+          <p class="auth-card__desc">
+            지금과일의 신선한 과일을<br />편리하게 주문하세요
+          </p>
+          <button class="btn-outline btn--full" type="button">회원가입</button>
+        </div>
+      </section>
+
+      <!-- 하단: 빠른 메뉴 -->
+      <section class="quick-menu">
+        <a href="#" class="quick-menu__item">
+          <div class="quick-menu__icon-wrap">
+            <svg class="quick-menu__icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M6.67 10 C6.67 10 4.39 16 16 22.67 C27.61 16 25.33 10 25.33 10" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="16" y1="9.33" x2="16" y2="22.67" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round"/>
+              <ellipse cx="16" cy="9.33" rx="5.61" ry="3.64" stroke="#EF7408" stroke-width="2.67"/>
+            </svg>
+          </div>
+          <span class="quick-menu__label">주문하기</span>
+        </a>
+        <a href="#" class="quick-menu__item">
+          <div class="quick-menu__icon-wrap">
+            <svg class="quick-menu__icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="9.33" cy="26.67" r="2.67" stroke="#EF7408" stroke-width="2.67"/>
+              <circle cx="24" cy="26.67" r="2.67" stroke="#EF7408" stroke-width="2.67"/>
+              <path d="M2.73 2.73 L6.67 2.73 L9.33 18.67 H24" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.33 6.67 H26.67 L24 18.67" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="quick-menu__label">장바구니</span>
+        </a>
+        <a href="#" class="quick-menu__item">
+          <div class="quick-menu__icon-wrap">
+            <svg class="quick-menu__icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M4 10.67 C4 7.07 6.93 4.17 10.53 4.17 C12.47 4.17 14.2 5.03 15.4 6.37 C16.6 5.03 18.33 4.17 20.27 4.17 C23.87 4.17 26.8 7.07 26.8 10.67 C26.8 17.07 16 27.83 16 27.83 C16 27.83 4 17.07 4 10.67 Z" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="quick-menu__label">찜목록</span>
+        </a>
+        <a href="#" class="quick-menu__item">
+          <div class="quick-menu__icon-wrap">
+            <svg class="quick-menu__icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="2.67" width="24" height="26.67" rx="2" stroke="#EF7408" stroke-width="2.67"/>
+              <line x1="9.33" y1="10.67" x2="22.67" y2="10.67" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round"/>
+              <line x1="9.33" y1="16" x2="22.67" y2="16" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round"/>
+              <line x1="9.33" y1="21.33" x2="18.67" y2="21.33" stroke="#EF7408" stroke-width="2.67" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="quick-menu__label">공지사항</span>
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== HERO SLIDER ===================== -->
+  <section class="hero-slider">
+    <div class="hero-slider__track" id="heroTrack">
+      <div class="hero-slide" style="background-image: url('images/hero1.png');">
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <h1 class="hero-slide__title">신선한 과일을 지금 바로</h1>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images/hero2.png');">
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <h1 class="hero-slide__title">신선한 과일을 지금 바로</h1>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images/hero3.png');">
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <h1 class="hero-slide__title">신선한 과일을 지금 바로</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- 인디케이터 -->
+    <div class="hero-slider__dots" id="heroDots">
+      <button class="hero-dot" data-index="0" aria-label="슬라이드 1"></button>
+      <button class="hero-dot" data-index="1" aria-label="슬라이드 2"></button>
+      <button class="hero-dot hero-dot--active" data-index="2" aria-label="슬라이드 3"></button>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__company">주식회사 지금과일</p>
+      <p class="footer__info">대표이사: 홍길동 | 사업자등록번호: 123-45-67890</p>
+      <p class="footer__info">주소: 서울특별시 강남구 테헤란로 123, 456호</p>
+      <p class="footer__info">고객센터: 1588-0000 | 이메일: support@jigumfruit.com</p>
+      <p class="footer__copy">© 2026 지금과일. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
