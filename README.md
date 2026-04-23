@@ -1,0 +1,2 @@
+# FIGMA-MCP
+FIGMA MCP 가이드
